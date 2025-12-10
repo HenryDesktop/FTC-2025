@@ -72,6 +72,7 @@ public class AutonomousClose2LinesRED extends LinearOpMode {
             CorrectPosition();
             shootClassifier();
             degreesFirstLine();
+            s_midintake.setPosition(.3);
             fowardFirstLine(32, 0.4);
             reverseFirstLine(30, 1);
             GyroClassify1();
@@ -230,11 +231,6 @@ public class AutonomousClose2LinesRED extends LinearOpMode {
         m_br.setPower(power);
         m_intake.setPower(.8);
 
-        if (m_intake.getPower() >0){
-            s_midintake.setPosition(0.3);
-        }
-
-
         while (opModeIsActive() && (m_fl.isBusy() || m_fr.isBusy() || m_br.isBusy() || m_bl.isBusy())) {
             telemetry.addData("Target:", TICKSDISTANCE);
             telemetry.addData("FL Position:", m_fl.getCurrentPosition());
@@ -336,10 +332,10 @@ public class AutonomousClose2LinesRED extends LinearOpMode {
         m_br.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         m_bl.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
-        m_fl.setTargetPosition(TICKSDISTANCE);
-        m_fr.setTargetPosition(-TICKSDISTANCE);
-        m_bl.setTargetPosition(-TICKSDISTANCE);
-        m_br.setTargetPosition(TICKSDISTANCE);
+        m_fl.setTargetPosition(-TICKSDISTANCE);
+        m_fr.setTargetPosition(TICKSDISTANCE);
+        m_bl.setTargetPosition(TICKSDISTANCE);
+        m_br.setTargetPosition(-TICKSDISTANCE);
 
         m_fl.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         m_fr.setMode(DcMotor.RunMode.RUN_TO_POSITION);
