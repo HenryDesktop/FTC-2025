@@ -42,7 +42,6 @@ public class AutonomousClose2LinesRED extends LinearOpMode {
         imu.init(hardwareMap);
         distance.init(hardwareMap);
         shootdistance.init(hardwareMap);
-
         m_fr.setDirection(DcMotorSimple.Direction.REVERSE);
         m_bl.setDirection(DcMotorSimple.Direction.FORWARD);
         m_br.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -53,7 +52,8 @@ public class AutonomousClose2LinesRED extends LinearOpMode {
         m_fr.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         m_bl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         m_br.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-
+        m_rightshooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        m_leftshooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         m_fl.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         m_fr.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -62,17 +62,19 @@ public class AutonomousClose2LinesRED extends LinearOpMode {
         m_rightshooter.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         m_intake.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
 
+
         m_rightshooter.setVelocityPIDFCoefficients(60, 0.0001, 30, 0.0005);
 
         waitForStart();
 
         if (opModeIsActive()) {
-            resetIMU();
+            /*resetIMU();
             reverseClassifier(46, 1);
             CorrectPosition();
             shootClassifier();
             degreesFirstLine();
-            s_midintake.setPosition(.3);
+            s_midintake.setPosition(0.7f);
+            sleep(1000);
             fowardFirstLine(32, 0.4);
             reverseFirstLine(30, 1);
             GyroClassify1();
@@ -81,11 +83,11 @@ public class AutonomousClose2LinesRED extends LinearOpMode {
             degreesFirstLine();
             secondLineGo(28, 1);
             degreesSecondLine();
-            fowardSecondLine(42, 0.4);
+            fowardSecondLine(42, 0.4);*/
             goToShootB(20, 0.5);
-            GyroClassify1();
+            /*GyroClassify1();
             shootClassifier();
-            stopMotors();
+            stopMotors();*/
 
         }
     }
@@ -178,11 +180,11 @@ public class AutonomousClose2LinesRED extends LinearOpMode {
             }
 
             //----------Servo----------
-            if (m_rightshooter.getVelocity() >=DesearedRPMshort && shootdistance.getDistance()>=6.5){
-                s_midintake.setPosition(0.7);
+            if (m_rightshooter.getVelocity() >=DesearedRPMshort && shootdistance.getDistance()<=6.5){
+                s_midintake.setPosition(0.3f);
             }
             else{
-                s_midintake.setPosition(.3);
+                s_midintake.setPosition(0.7f);
             }
 
         }
@@ -260,7 +262,7 @@ public class AutonomousClose2LinesRED extends LinearOpMode {
         m_br.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         m_bl.setMode(DcMotor.RunMode.RUN_TO_POSITION);
 
-
+        m_intake.setPower(0);
         m_fl.setPower(power);
         m_fr.setPower(power);
         m_bl.setPower(power);
@@ -419,20 +421,20 @@ public class AutonomousClose2LinesRED extends LinearOpMode {
     public void goToShootB(double inches, double power) {
         int TICKSDISTANCE = (int) (inches * TICKSRPM);
 
-        m_fl.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        m_br.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        m_fr.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        m_bl.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-        m_fr.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        m_bl.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        m_fl.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        m_br.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
-        m_fr.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        m_bl.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        m_fl.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        m_br.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
-        m_fr.setTargetPosition(TICKSDISTANCE);
-        m_bl.setTargetPosition(-TICKSDISTANCE);
+        m_fl.setTargetPosition(TICKSDISTANCE);
+        m_br.setTargetPosition(TICKSDISTANCE);
 
-        m_fr.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-        m_bl.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        m_fl.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        m_br.setMode(DcMotor.RunMode.RUN_TO_POSITION);
 
         m_fl.setPower(0);
         m_fr.setPower(power);
@@ -457,7 +459,7 @@ public class AutonomousClose2LinesRED extends LinearOpMode {
     }
 
     public void servoActive(){
-        s_midintake.setPosition(.3);
+        s_midintake.setPosition(0.7f);
     }
 
     public void stopMotors() {
@@ -468,7 +470,7 @@ public class AutonomousClose2LinesRED extends LinearOpMode {
         m_leftshooter.setPower(0);
         m_rightshooter.setPower(0);
         m_intake.setPower(0);
-        s_midintake.setPosition(.3);
+        s_midintake.setPosition(0.7f);
 
         m_fl.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         m_fr.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
